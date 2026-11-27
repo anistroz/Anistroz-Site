@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>anistroz — I make AI simple</title>
+<meta name="description" content="anistroz by Aniket: AI tools, prompts and workflows that make you dangerously fast. Videos, free toolkit and the Anistroz Elite Network mentorship." />
+<meta property="og:title" content="anistroz — I make AI simple" />
+<meta property="og:description" content="AI tools, prompts and workflows. Free toolkit + Anistroz Elite Network mentorship." />
+<meta property="og:url" content="https://anistroz.com" />
+<meta name="theme-color" content="#030304" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#030304; --panel:#0a0b0d; --panel2:#0e1013; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#f2f3f5; --muted:#8b8f98; --dim:#5a5e66;
+  --cyan:#3fd8f2; --cyan2:#1aa7c4; --glow:rgba(63,216,242,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-weight:400}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.it{font-style:italic}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cyan{color:var(--cyan)}
+.grey{color:#6f737c}
+.wrap{width:min(1180px,90%);margin:0 auto;position:relative}
+
+/* vertical grid lines */
+.vlines{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;justify-content:space-between;width:min(1500px,100%);margin:0 auto;padding:0 2%}
+.vlines span{width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.045) 15%,rgba(255,255,255,.045) 85%,transparent)}
+main,nav,footer{position:relative;z-index:2}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(3,3,4,.55);backdrop-filter:blur(16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.08rem;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px}
+.nav-links{display:flex;gap:30px;font-size:.84rem;color:var(--muted)}
+.nav-links a{transition:.2s}.nav-links a:hover{color:var(--text)}
+.nav-cta{font-family:"JetBrains Mono";font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.03);transition:.25s}
+.nav-cta:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 26px;font-size:.92rem;font-weight:500;transition:.3s;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-glow{background:linear-gradient(180deg,#5fe3f7,var(--cyan2));color:#03161b;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 30px -4px var(--glow),0 10px 40px -10px var(--glow)}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 46px 0 var(--glow),0 14px 50px -10px var(--glow)}
+.btn-dark{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--text)}
+.btn-dark:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding:150px 0 90px;overflow:hidden}
+#wave{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.95}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:240px;background:linear-gradient(transparent,var(--bg));z-index:1}
+.hero .wrap{z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:rgba(10,11,13,.7);border-radius:999px;padding:5px 14px 5px 5px;font-size:.8rem;color:#cfd2d8;margin-bottom:56px;transition:.25s}
+.badge:hover{border-color:var(--cyan)}
+.badge b{font-family:"JetBrains Mono";font-size:.62rem;font-weight:500;letter-spacing:.08em;color:var(--cyan);background:rgba(63,216,242,.1);border:1px solid rgba(63,216,242,.3);padding:3px 9px;border-radius:999px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.label{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.label::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.label.r{justify-content:flex-end}
+.label.r::after{order:-1}
+.h-left h1{font-size:clamp(3.2rem,7.4vw,6.6rem);line-height:.92;text-transform:uppercase}
+.h-left h1 .l2{color:#7c8089;font-style:normal}
+.h-right{text-align:right;padding-top:30px}
+.h-right h2{font-size:clamp(2.2rem,4.6vw,4.1rem);line-height:1}
+.h-right h2 .top{color:#8b8f98}
+.quote{margin-top:70px;max-width:520px;background:rgba(10,11,13,.55);border:1px solid var(--line);border-radius:18px;padding:26px 28px;backdrop-filter:blur(8px);position:relative}
+.quote::before{content:"";position:absolute;left:0;top:28px;width:2px;height:34px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.quote p{font-family:"Instrument Serif";font-style:italic;font-size:1.22rem;line-height:1.45;color:#d8dbe0}
+.avatars{display:flex;align-items:center;gap:12px;margin-top:18px}
+.avatars .stack{display:flex}
+.avatars .stack i{width:24px;height:24px;border-radius:50%;border:2px solid var(--bg);margin-left:-7px;display:grid;place-items:center;font-style:normal;font-size:.58rem;font-weight:600;background:#1b2730;color:var(--cyan)}
+.avatars .stack i:first-child{margin-left:0}
+.hero-cta{display:flex;gap:12px;justify-content:flex-end;align-items:flex-end;margin-top:70px;flex-wrap:wrap}
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+
+/* platforms */
+.platforms{padding:30px 0 90px;text-align:center}
+.plat-row{display:flex;justify-content:center;gap:clamp(30px,7vw,90px);margin-top:26px;flex-wrap:wrap}
+.plat-row a{display:flex;align-items:center;gap:10px;color:#4d5158;font-size:.95rem;font-weight:500;transition:.3s}
+.plat-row a:hover{color:var(--text)}
+.plat-row svg{width:22px;height:22px;fill:currentColor}
+
+/* section heads */
+section{padding:110px 0}
+.s-head{text-align:center;max-width:720px;margin:0 auto 60px}
+.s-head h2{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.02;margin:10px 0 14px}
+.s-head h2 .grey{font-style:italic}
+.s-head p{color:var(--muted);font-size:1.02rem}
+.s-head.left{text-align:left;margin-left:0}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,var(--panel),#070809);border:1px solid var(--line);border-radius:22px;padding:16px 16px 28px;transition:.35s}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.mock{height:190px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,rgba(63,216,242,.07),transparent 60%),#060708;position:relative;overflow:hidden;margin-bottom:22px;display:grid;place-items:center}
+.card .meta{display:flex;align-items:center;gap:10px;padding:0 12px;margin-bottom:12px}
+.num{font-family:"JetBrains Mono";font-size:.62rem;color:var(--cyan);border:1px solid rgba(63,216,242,.3);background:rgba(63,216,242,.06);padding:3px 7px;border-radius:6px}
+.card h3{font-size:1.12rem;font-weight:600;padding:0 12px;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:.88rem;color:var(--muted);padding:0 12px}
+/* mock 1: list */
+.m-list{width:82%;display:grid;gap:9px}
+.m-row{height:34px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.02);display:flex;align-items:center;gap:10px;padding:0 12px}
+.m-row i{width:6px;height:6px;border-radius:50%;background:#333}
+.m-row.on i{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.m-row s{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.08);text-decoration:none}
+.m-row em{font-family:"JetBrains Mono";font-style:normal;font-size:.56rem;color:var(--cyan)}
+/* mock 2: prompt */
+.m-prompt{width:80%;border:1px solid var(--line2);border-radius:12px;background:#0b0d10;padding:14px;font-family:"JetBrains Mono";font-size:.62rem;color:#9aa0a8;line-height:1.7}
+.m-prompt .c{color:var(--cyan)}
+.caret{display:inline-block;width:6px;height:11px;background:var(--cyan);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* mock 3: flow */
+.m-flow{display:flex;align-items:center;gap:8px}
+.node{font-family:"JetBrains Mono";font-size:.58rem;letter-spacing:.06em;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:#0b0d10;color:#b9bec6}
+.node.hot{border-color:rgba(63,216,242,.5);color:var(--cyan);box-shadow:0 0 18px -4px var(--glow)}
+.wire{width:22px;height:1px;background:linear-gradient(90deg,var(--line2),var(--cyan))}
+
+/* videos */
+.vid-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.vid-side{display:grid;gap:18px}
+.vid{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#07080a;cursor:pointer;aspect-ratio:16/9;transition:.35s}
+.vid:hover{border-color:rgba(63,216,242,.45);box-shadow:0 0 50px -18px var(--glow)}
+.vid img{width:100%;height:100%;object-fit:cover;transition:.6s;opacity:.85}
+.vid:hover img{transform:scale(1.04);opacity:1}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ph{position:absolute;inset:0;background:radial-gradient(90% 120% at 20% 0%,rgba(63,216,242,.18),transparent 55%),radial-gradient(70% 90% at 100% 100%,rgba(120,90,255,.14),transparent 60%),#07080a}
+.vid .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);transition:.3s}
+.vid:hover .play{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 40px var(--glow)}
+.play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.vid:hover .play svg{fill:#03161b}
+.vid .cap{position:absolute;left:22px;right:22px;bottom:18px}
+.vid .cap .mono{color:var(--cyan)}
+.vid .cap h4{font-weight:500;font-size:1.02rem;margin-top:4px;letter-spacing:-.01em}
+.vid.big .cap h4{font-family:"Instrument Serif";font-size:1.9rem;font-weight:400;line-height:1.1}
+.vid-foot{display:flex;justify-content:center;margin-top:40px}
+
+/* socials */
+.soc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.soc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px;min-height:230px;position:relative;overflow:hidden;transition:.35s}
+.soc::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(70px);opacity:0;top:-60px;right:-60px;transition:.5s;background:var(--c,var(--cyan))}
+.soc:hover{border-color:var(--line2);transform:translateY(-4px)}
+.soc:hover::after{opacity:.35}
+.soc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.soc .ic svg{width:22px;height:22px;fill:var(--text)}
+.soc .count{font-family:"Instrument Serif";font-size:2.6rem;line-height:1;margin-top:auto}
+.soc .who{font-size:.85rem;color:var(--muted)}
+.soc .go{font-family:"JetBrains Mono";font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+
+/* toolkit */
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;background:linear-gradient(180deg,var(--panel),#060708);border:1px solid var(--line);border-radius:30px;padding:60px;position:relative;overflow:hidden}
+.kit::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:var(--cyan);filter:blur(160px);opacity:.12;left:-200px;bottom:-250px}
+.kit h2{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.02;margin:12px 0 16px}
+.kit > div > p{color:var(--muted);margin-bottom:28px}
+.signup{display:flex;gap:8px;background:#08090b;border:1px solid var(--line2);border-radius:999px;padding:6px;max-width:480px;transition:.3s}
+.signup:focus-within{border-color:rgba(63,216,242,.5);box-shadow:0 0 30px -10px var(--glow)}
+.signup input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:.95rem;padding:0 18px}
+.signup input::placeholder{color:var(--dim)}
+.signup .btn{padding:13px 22px}
+.fine{font-size:.78rem;color:var(--dim);margin-top:12px}
+.success{display:none;margin-top:12px;color:var(--cyan);font-weight:500}
+.kit-list{display:grid;gap:12px;position:relative;z-index:1}
+.kit-item{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.kit-item .serif{font-size:2.3rem;line-height:1;color:var(--cyan);min-width:74px;font-style:italic}
+.kit-item span{font-size:.92rem;color:#c9ccd2}
+
+/* elite network */
+.elite{position:relative;border-radius:34px;overflow:hidden;border:1px solid rgba(63,216,242,.22);background:radial-gradient(80% 70% at 50% 0%,rgba(63,216,242,.13),transparent 60%),linear-gradient(180deg,#07090b,#040505);padding:80px 60px}
+.elite .s-head{margin-bottom:56px}
+.elite-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.perk{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.015)}
+.perk .num{display:inline-block;margin-bottom:14px}
+.perk h4{font-size:1.02rem;font-weight:600;margin-bottom:6px}
+.perk p{font-size:.86rem;color:var(--muted)}
+.apply{border:1px solid rgba(63,216,242,.3);border-radius:22px;padding:32px;background:linear-gradient(180deg,rgba(63,216,242,.06),rgba(255,255,255,.01));display:flex;flex-direction:column;gap:18px;box-shadow:0 0 60px -30px var(--glow)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono";font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#7ef0a4}
+.status i{width:7px;height:7px;border-radius:50%;background:#3ee07c;box-shadow:0 0 10px #3ee07c;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.apply h3{font-family:"Instrument Serif";font-weight:400;font-size:2.4rem;line-height:1}
+.apply ul{list-style:none;display:grid;gap:10px;font-size:.9rem;color:#c9ccd2}
+.apply li{display:flex;gap:10px}
+.apply li::before{content:"✦";color:var(--cyan)}
+.apply .btn{justify-content:center;margin-top:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;border:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(80% 60% at 30% 20%,rgba(63,216,242,.25),transparent 60%),radial-gradient(60% 60% at 90% 100%,rgba(120,90,255,.2),transparent 60%),#08090b;display:grid;place-items:center}
+.portrait .serif{font-size:9rem;font-style:italic;color:rgba(255,255,255,.85)}
+.portrait .tag{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:center;background:rgba(3,3,4,.6);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:.85rem}
+.about h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;margin:12px 0 22px}
+.about p{color:var(--muted);font-size:1.04rem;margin-bottom:16px;max-width:560px}
+.stats{display:flex;gap:44px;margin:34px 0;flex-wrap:wrap}
+.stats div .serif{font-size:2.8rem;line-height:1;display:block}
+.stats div .mono{display:block;margin-top:6px}
+
+/* brands */
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.brand-l{border:1px solid var(--line);border-radius:26px;padding:48px;background:var(--panel)}
+.brand-l h2{font-size:clamp(2.2rem,4.2vw,3.2rem);line-height:1.02;margin:12px 0 18px}
+.brand-l p{color:var(--muted);margin-bottom:30px}
+.brand-btns{display:flex;gap:12px;flex-wrap:wrap}
+.table{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel)}
+.table div{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-bottom:1px solid var(--line);font-size:.95rem}
+.table div:last-child{border-bottom:0}
+.table div span:last-child{font-family:"JetBrains Mono";font-size:.7rem;color:var(--cyan);letter-spacing:.08em}
+.table .th{background:rgba(255,255,255,.02)}
+.table .th span{font-family:"JetBrains Mono";font-size:.64rem!important;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)!important}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px 24px;transition:.3s}
+details[open]{border-color:var(--line2)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--cyan);transition:.3s;font-weight:300}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:.95rem}
+
+/* final */
+.final{text-align:center;padding:140px 0 120px;position:relative}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:min(700px,100%);height:400px;transform:translate(-50%,-50%);background:var(--cyan);filter:blur(180px);opacity:.12;border-radius:50%}
+.final h2{font-size:clamp(3rem,8vw,7rem);line-height:.92;position:relative}
+.final p{color:var(--muted);margin:22px 0 38px;position:relative}
+.final .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+footer{border-top:1px solid var(--line);padding:60px 0 34px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:280px}
+.foot h5{font-family:"JetBrains Mono";font-weight:500;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:.9rem;color:#b5b9c0}
+.foot ul a:hover{color:var(--cyan)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim);flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+
+@media (max-width:960px){
+  .vlines span:nth-child(even){display:none}
+  .nav-links{display:none}
+  .hero-grid,.hero-bottom,.vid-grid,.kit,.elite-grid,.about,.brands,.cards{grid-template-columns:1fr}
+  .h-right{text-align:left;padding-top:0}
+  .label.r{justify-content:flex-start}.label.r::after{order:0}
+  .hero-cta{justify-content:flex-start;margin-top:36px}
+  .quote{margin-top:40px}
+  .soc-grid{grid-template-columns:1fr 1fr}
+  .kit,.elite{padding:40px 24px}
+  .perks{grid-template-columns:1fr}
+  .brand-l{padding:34px 26px}
+  .foot{grid-template-columns:1fr 1fr}
+  .portrait{max-width:420px}
+}
+@media (max-width:540px){
+  .hero{padding-top:120px}
+  .badge{margin-bottom:40px}
+  .soc-grid{grid-template-columns:1fr}
+  .signup{flex-direction:column;border-radius:20px;padding:10px}
+  .signup input{padding:12px}
+  .signup .btn{justify-content:center}
+  .hero-cta .btn{flex:1;justify-content:center}
+  section{padding:80px 0}
+  .table div{padding:18px 20px}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<div class="vlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 4 29h5.2l2.5-6h8.6l2.5 6H28L16 3Zm-2.6 15.6L16 12l2.6 6.6h-5.2Z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="4" y1="3" x2="28" y2="29"><stop stop-color="#7cecff"/><stop offset="1" stop-color="#1aa7c4"/></linearGradient></defs></svg>
+      anistroz
+    </a>
+    <div class="nav-links">
+      <a href="#videos">Videos</a>
+      <a href="#socials">Socials</a>
+      <a href="#toolkit">Free Toolkit</a>
+      <a href="#elite">Elite Network</a>
+      <a href="#brands">Collab</a>
+    </div>
+    <a href="#elite" class="nav-cta">Join Elite</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a href="#toolkit" class="badge"><b>FREE</b> The anistroz AI Toolkit →</a>
+
+      <div class="hero-grid">
+        <div class="h-left">
+          <div class="label mono">01_ai</div>
+          <h1 class="serif"><span class="it">I make AI</span><br><span class="l2">simple.</span></h1>
+        </div>
+        <div class="h-right">
+          <div class="label r mono">02_community</div>
+          <h2 class="serif"><span class="top">225K+ people</span><br><span class="it">learning AI tools</span><br><span class="it">with me, every day.</span></h2>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="quote">
+          <p>"I find, test and break AI tools so you don't have to. Only the ones that actually make you faster reach you."</p>
+          <div class="avatars">
+            <div class="stack"><i>IG</i><i>YT</i><i>TG</i></div>
+            <span class="mono">— Aniket, @an1stroz</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#elite" class="btn btn-glow">Join Elite Network <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></a>
+          <a href="#videos" class="btn btn-dark">Watch Videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PLATFORMS -->
+  <div class="platforms wrap">
+    <div class="mono">Find me everywhere</div>
+    <div class="plat-row" data-platforms></div>
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <section class="wrap">
+    <div class="s-head rv">
+      <h2 class="serif"><span class="it">Everything you need to</span> <span class="it cyan">master AI</span></h2>
+      <p>Tools, prompts and systems. No jargon, no hype, just what works.</p>
+    </div>
+    <div class="cards">
+      <div class="card rv">
+        <div class="mock"><div class="m-list">
+          <div class="m-row on"><i></i><s></s><em>NEW</em></div>
+          <div class="m-row"><i></i><s></s></div>
+          <div class="m-row on"><i></i><s></s><em>HOT</em></div>
+          <div class="m-row"><i></i><s></s></div>
+        </div></div>
+        <div class="meta"><span class="num">01</span></div>
+        <h3>Weekly AI Drops</h3>
+        <p>The newest AI tools every week, what they do and how to use them, in a 2-minute read.</p>
+      </div>
+      <div class="card rv">
+        <div class="mock"><div class="m-prompt">
+          <span class="c">&gt; prompt:</span> Write a viral reel hook for an AI tool that edits videos in 10 seconds…<br>
+          <span class="c">&gt;</span> <span class="caret"></span>
+        </div></div>
+        <div class="meta"><span class="num">02</span></div>
+        <h3>Prompt Vault</h3>
+        <p>Copy-paste prompts for content, business, study and coding that actually deliver.</p>
+      </div>
+      <div class="card rv">
+        <div class="mock"><div class="m-flow">
+          <span class="node">IDEA</span><span class="wire"></span><span class="node hot">AI</span><span class="wire"></span><span class="node">CONTENT</span>
+        </div></div>
+        <div class="meta"><span class="num">03</span></div>
+        <h3>AI Workflows</h3>
+        <p>Step-by-step systems that turn hours of work into minutes. Members get them first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="wrap" id="videos">
+    <div class="s-head rv">
+      <div class="mono">03_youtube</div>
+      <h2 class="serif"><span class="it">Latest on</span> <span class="it cyan">YouTube</span></h2>
+      <p>Deep dives, tutorials and tool breakdowns. Grab a chai and press play.</p>
+    </div>
+    <div class="vid-grid rv" data-videos></div>
+    <div class="vid-foot"><a href="#" class="btn btn-dark" data-yt-link>Subscribe on YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section class="wrap" id="socials">
+    <div class="s-head rv">
+      <div class="mono">04_socials</div>
+      <h2 class="serif"><span class="it">Pick your</span> <span class="it cyan">platform</span></h2>
+      <p>Same anistroz energy everywhere. Follow wherever you scroll.</p>
+    </div>
+    <div class="soc-grid" data-socials></div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section class="wrap" id="toolkit">
+    <div class="kit rv">
+      <div style="position:relative;z-index:1">
+        <div class="mono">05_free_toolkit</div>
+        <h2 class="serif"><span class="it">The anistroz</span><br><span class="it cyan">AI Toolkit.</span> Free.</h2>
+        <p>Everything I use to create, work and earn with AI, in one place. Drop your email and it's yours.</p>
+        <form class="signup" data-form>
+          <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" />
+          <button class="btn btn-glow" type="submit">Send it to me</button>
+        </form>
+        <p class="fine">No spam. One email a week. Unsubscribe anytime.</p>
+        <p class="success" data-success>✦ You're in. Check your inbox for the toolkit.</p>
+      </div>
+      <div class="kit-list">
+        <div class="kit-item"><span class="serif">100+</span><span>Best AI tools, sorted by use case</span></div>
+        <div class="kit-item"><span class="serif">50</span><span>Copy-paste ChatGPT &amp; Claude prompts</span></div>
+        <div class="kit-item"><span class="serif">10</span><span>AI workflows that save hours every week</span></div>
+        <div class="kit-item"><span class="serif">∞</span><span>Weekly drops of new tools in your inbox</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELITE NETWORK -->
+  <section class="wrap" id="elite">
+    <div class="elite rv">
+      <div class="s-head">
+        <div class="mono">06_mentorship</div>
+        <h2 class="serif"><span class="it">Anistroz</span> <span class="it cyan">Elite Network</span></h2>
+        <p>My private mentorship for people who want to go beyond watching. Learn to use AI to build content, a personal brand and income.</p>
+      </div>
+      <div class="elite-grid">
+        <div class="perks">
+          <div class="perk"><span class="num">01</span><h4>Live mentorship calls</h4><p>Learn directly from me, ask anything, get real feedback on your work.</p></div>
+          <div class="perk"><span class="num">02</span><h4>Private community</h4><p>A circle of serious creators and builders who share tools, wins and opportunities.</p></div>
+          <div class="perk"><span class="num">03</span><h4>AI content system</h4><p>The exact process I use to find tools and turn them into content that grows.</p></div>
+          <div class="perk"><span class="num">04</span><h4>Brand deal playbook</h4><p>How to pitch brands, price your work and land collaborations.</p></div>
+        </div>
+        <div class="apply">
+          <span class="status"><i></i> Applications open</span>
+          <h3><span class="it">Ready to stop</span><br>scrolling?</h3>
+          <ul>
+            <li>Limited members per batch</li>
+            <li>Short application, I review each one</li>
+            <li>For beginners and creators alike</li>
+          </ul>
+          <a href="mailto:hello@anistroz.com?subject=Elite%20Network%20application" class="btn btn-glow">Apply to join <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap" id="about">
+    <div class="about">
+      <div class="portrait rv">
+        <!-- Replace this block with: <img src="aniket.jpg" alt="Aniket" style="width:100%;height:100%;object-fit:cover"> -->
+        <span class="serif">A</span>
+        <div class="tag"><span>Aniket</span><span class="mono" style="color:var(--cyan)">@an1stroz</span></div>
+      </div>
+      <div class="rv">
+        <div class="mono">07_my_story</div>
+        <h2 class="serif"><span class="it">Hey, I'm</span> <span class="it cyan">Aniket.</span></h2>
+        <p>I spend my days finding, testing and breaking AI tools, then explaining them so simply that anyone can use them the same day.</p>
+        <p>What started as an Instagram page became a community of 225K+ people who want to work smarter with AI. anistroz is where all of it lives now.</p>
+        <div class="stats">
+          <div><span class="serif">225K+</span><span class="mono">Instagram</span></div>
+          <div><span class="serif it">Weekly</span><span class="mono">Tool drops</span></div>
+          <div><span class="serif">100%</span><span class="mono">Free to join</span></div>
+        </div>
+        <a href="https://instagram.com/an1stroz" target="_blank" rel="noopener" class="btn btn-dark">Follow @an1stroz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="wrap" id="brands">
+    <div class="brands">
+      <div class="brand-l rv">
+        <div class="mono">08_brands</div>
+        <h2 class="serif"><span class="it">Put your product in front of</span> <span class="it cyan">225K+ AI fans.</span></h2>
+        <p>I partner with AI and tech brands my audience will genuinely love. Every collab is a real demo, in my own style, so it feels like content and not an ad.</p>
+        <div class="brand-btns">
+          <a href="mailto:collab@anistroz.com?subject=Brand%20collaboration" class="btn btn-glow">Let's collab</a>
+          <a href="mailto:collab@anistroz.com?subject=Media%20kit%20request" class="btn btn-dark">Get media kit</a>
+        </div>
+      </div>
+      <div class="table rv">
+        <div class="th"><span>Format</span><span>Platform</span></div>
+        <div><span>Dedicated Reel</span><span>INSTAGRAM</span></div>
+        <div><span>Story feature</span><span>INSTAGRAM</span></div>
+        <div><span>Video integration</span><span>YOUTUBE</span></div>
+        <div><span>Newsletter spotlight</span><span>EMAIL</span></div>
+        <div><span>Website tool listing</span><span>ANISTROZ.COM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap">
+    <div class="s-head rv">
+      <div class="mono">09_faq</div>
+      <h2 class="serif"><span class="it">Questions?</span></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Is the toolkit really free?</summary><p>Yes, 100%. Drop your email and it lands in your inbox, along with one email a week of new tools.</p></details>
+      <details class="rv"><summary>What is the Anistroz Elite Network?</summary><p>My private mentorship. Live calls, a private community and my complete AI content and brand-deal systems. Apply and I'll review your application personally.</p></details>
+      <details class="rv"><summary>Do I need to be technical?</summary><p>Not at all. Everything is explained in simple words, for students, creators and professionals.</p></details>
+      <details class="rv"><summary>I'm a brand. How do we work together?</summary><p>Email collab@anistroz.com with your product and goals and I'll send over the media kit and options.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final wrap">
+    <h2 class="serif rv"><span class="it">Don't fall behind</span><br><span class="grey">on AI.</span></h2>
+    <p class="rv">Join 225K+ people already learning with anistroz.</p>
+    <div class="btns rv">
+      <a href="#toolkit" class="btn btn-glow">Get the free toolkit</a>
+      <a href="#elite" class="btn btn-dark">Join Elite Network</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 4 29h5.2l2.5-6h8.6l2.5 6H28L16 3Zm-2.6 15.6L16 12l2.6 6.6h-5.2Z" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="4" y1="3" x2="28" y2="29"><stop stop-color="#7cecff"/><stop offset="1" stop-color="#1aa7c4"/></linearGradient></defs></svg>
+          anistroz
+        </a>
+        <p>I make AI simple. Tools, prompts and systems for people who want to move fast.</p>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="#videos">Videos</a></li><li><a href="#toolkit">Free Toolkit</a></li><li><a href="#elite">Elite Network</a></li></ul></div>
+      <div><h5>Work</h5><ul><li><a href="#brands">Brand collabs</a></li><li><a href="mailto:collab@anistroz.com">collab@anistroz.com</a></li><li><a href="#about">About</a></li></ul></div>
+      <div><h5>Follow</h5><ul data-foot-socials></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> anistroz. All rights reserved.</span>
+      <span class="status"><i></i> Currently testing new AI tools</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT YOUR LINKS & VIDEOS HERE
+   - Social "url": your profile link. Leave "" to hide a platform.
+   - Videos: paste the YouTube video ID (the part after v= in the link).
+     Example: youtube.com/watch?v=dQw4w9WgXcQ  ->  id: "dQw4w9WgXcQ"
+   ============================================================ */
+const CONFIG = {
+  socials: [
+    { name: "Instagram", handle: "@an1stroz", count: "225K+", url: "https://instagram.com/an1stroz", color: "#e1306c" },
+    { name: "YouTube",   handle: "anistroz",  count: "Subscribe", url: "#", color: "#ff2a2a" },
+    { name: "Telegram",  handle: "anistroz",  count: "Join",      url: "#", color: "#2aa3e0" },
+    { name: "WhatsApp",  handle: "Channel",   count: "Join",      url: "#", color: "#25d366" },
+  ],
+  videos: [
+    { id: "", title: "The AI tools I can't live without", tag: "Featured" },
+    { id: "", title: "Edit videos in 10 seconds with AI", tag: "Tutorial" },
+    { id: "", title: "5 free AI tools that feel illegal", tag: "Tools" },
+  ],
+  formEndpoint: "" // Brevo (or other) form URL to collect emails
+};
+
+const ICONS = {
+  Instagram:'<path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 100 9.8 4.9 4.9 0 000-9.8zm0 8.1a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.1-9.4a1.1 1.1 0 100 2.3 1.1 1.1 0 000-2.3z"/>',
+  YouTube:'<path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>',
+  Telegram:'<path d="M21.9 4.3l-3.3 15.4c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/>',
+  WhatsApp:'<path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/>',
+  X:'<path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/>'
+};
+const svg = n => `<svg viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
+const ext = u => u && u !== '#' ? 'target="_blank" rel="noopener"' : '';
+const live = CONFIG.socials.filter(s => s.url !== "");
+
+document.querySelector('[data-platforms]').innerHTML =
+  live.map(s => `<a href="${s.url}" ${ext(s.url)}>${svg(s.name)} ${s.name}</a>`).join('');
+document.querySelector('[data-socials]').innerHTML =
+  live.map(s => `<a class="soc rv" href="${s.url}" ${ext(s.url)} style="--c:${s.color}">
+     <div class="ic">${svg(s.name)}</div>
+     <div class="count">${s.count}</div>
+     <div><div class="who">${s.name} · ${s.handle}</div><div class="go">Follow →</div></div></a>`).join('');
+document.querySelector('[data-foot-socials]').innerHTML =
+  live.map(s => `<li><a href="${s.url}" ${ext(s.url)}>${s.name}</a></li>`).join('');
+const yt = CONFIG.socials.find(s => s.name === 'YouTube');
+if (yt) { const a = document.querySelector('[data-yt-link]'); a.href = yt.url; if (yt.url !== '#') { a.target = '_blank'; a.rel = 'noopener'; } }
+
+/* Videos: thumbnail first, real player loads on click (keeps the site fast) */
+const playIcon = '<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
+const vidHTML = (v, big) => `<div class="vid ${big ? 'big' : ''}" data-id="${v.id}" role="button" tabindex="0" aria-label="Play: ${v.title}">
+   ${v.id ? `<img src="https://i.ytimg.com/vi/${v.id}/${big ? 'maxresdefault' : 'hqdefault'}.jpg" alt="" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'">` : '<div class="ph"></div>'}
+   <div class="shade"></div>${playIcon}
+   <div class="cap"><span class="mono">${v.tag}</span><h4>${v.title}</h4></div></div>`;
+const [first, ...rest] = CONFIG.videos;
+document.querySelector('[data-videos]').innerHTML =
+  vidHTML(first, true) + `<div class="vid-side">${rest.slice(0, 2).map(v => vidHTML(v, false)).join('')}</div>`;
+document.querySelectorAll('.vid').forEach(el => {
+  const go = () => {
+    const id = el.dataset.id;
+    if (!id) { if (yt && yt.url !== '#') window.open(yt.url, '_blank'); return; }
+    el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube video"></iframe>`;
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+});
+
+/* Email signup */
+document.querySelectorAll('[data-form]').forEach(form => {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      if (CONFIG.formEndpoint) await fetch(CONFIG.formEndpoint, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+      form.style.display = 'none';
+      form.parentElement.querySelector('.fine').style.display = 'none';
+      form.parentElement.querySelector('[data-success]').style.display = 'block';
+    } catch (err) { btn.disabled = false; btn.textContent = 'Try again'; }
+  });
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* Hero: flowing silk wave */
+(() => {
+  const c = document.getElementById('wave'), x = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, dpr, t = 0, stars = [];
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(w * h / 7000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .2, a: Math.random() * .45 + .05, s: Math.random() * 6 }));
+  }
+  // centre line and half-thickness of the ribbon at a given x
+  const centre = (nx, tt) => h * (.6 + Math.sin(nx * 2.6 + tt * .7) * .1 + Math.sin(nx * 5.3 - tt * .45) * .035);
+  const thick = (nx, tt) => h * (.08 + .16 * (.5 + .5 * Math.sin(nx * 3.1 - tt * .55 + 1.3)));
+  function frame() {
+    x.clearRect(0, 0, w, h);
+    for (const s of stars) { x.fillStyle = `rgba(200,240,255,${s.a * (.55 + .45 * Math.sin(t * 3 + s.s))})`; x.fillRect(s.x, s.y, s.r, s.r); }
+    x.globalCompositeOperation = 'lighter';
+    const lines = w < 600 ? 46 : 80, step = w < 600 ? 10 : 12;
+    for (let i = 0; i < lines; i++) {
+      const p = i / (lines - 1), off = p * 2 - 1;           // -1 .. 1 across the ribbon
+      const tt = t + p * .35;                                // slight phase shift = twist
+      x.beginPath();
+      for (let px = -40; px <= w + 40; px += step) {
+        const nx = px / w;
+        const y = centre(nx, tt) + off * thick(nx, tt) * Math.sin(nx * 1.7 + tt * .4 + 0.9);
+        px === -40 ? x.moveTo(px, y) : x.lineTo(px, y);
+      }
+      const core = 1 - Math.abs(off);
+      const g = x.createLinearGradient(0, 0, w, 0);
+      const a = .04 + core * .12;
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(.25, `rgba(150,230,255,${a})`);
+      g.addColorStop(.55, `rgba(255,255,255,${a * 1.25})`);
+      g.addColorStop(.8, `rgba(120,210,255,${a})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.strokeStyle = g; x.lineWidth = 1; x.stroke();
+    }
+    // glittering particles riding on the ribbon
+    const n = w < 600 ? 90 : 170;
+    for (let k = 0; k < n; k++) {
+      const nx = ((k * 0.6180339 + t * .03) % 1);
+      const off = Math.sin(k * 12.9898) ;
+      const y = centre(nx, t) + off * thick(nx, t) * Math.sin(nx * 1.7 + t * .4 + 0.9) * 1.15;
+      const a = .25 + .35 * Math.abs(Math.sin(t * 2 + k));
+      x.fillStyle = `rgba(190,245,255,${a * Math.sin(Math.PI * nx)})`;
+      x.fillRect(nx * w, y, 1.6, 1.6);
+    }
+    x.globalCompositeOperation = 'source-over';
+    t += .008;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size); frame();
+})();
+</script>
+</body>
+</html>
